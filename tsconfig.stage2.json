@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "incremental": false,
+    "plugins": []
+  },
+  "include": [
+    "src/config/brand.ts",
+    "src/config/versions.ts",
+    "src/data/canonical/**/*.ts",
+    "src/types/**/*.ts",
+    "src/lib/measurement/**/*.ts",
+    "src/lib/theossindex/**/*.ts",
+    "src/lib/runtime/**/*.ts",
+    "src/lib/canvas/**/*.ts",
+    "src/lib/strategy/**/*.ts",
+    "src/lib/narrative/**/*.ts"
+  ],
+  "exclude": ["node_modules"]
+}

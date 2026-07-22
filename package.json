@@ -2,7 +2,9 @@
   "name": "organizational-stability",
   "version": "1.0.0",
   "private": true,
-  "engines": { "node": ">=20.9.0" },
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "packageManager": "pnpm@10.13.1",
   "scripts": {
     "dev": "next dev --turbopack",
@@ -14,6 +16,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "check:phase1": "node scripts/verify-phase-1.mjs && node scripts/check-environment.mjs && node scripts/check-canonical-integrity.mjs",
+    "check:phase2": "pnpm check:phase1 && tsc --noEmit -p tsconfig.stage2.json && eslint src/config/brand.ts src/config/versions.ts src/data/canonical src/types src/lib/measurement src/lib/theossindex src/lib/runtime src/lib/canvas src/lib/strategy src/lib/narrative --max-warnings=0 && vitest run src/lib/measurement/measurement.test.ts src/lib/theossindex/engine.test.ts src/lib/runtime/runtime.test.ts",
     "check:canonical": "node scripts/check-canonical-integrity.mjs",
     "check:env": "node scripts/check-environment.mjs",
     "check": "pnpm check:canonical && pnpm typecheck && pnpm lint && pnpm test && pnpm build"

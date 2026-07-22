@@ -1,0 +1,10 @@
+import type { IndicatorDefinition, IndicatorId } from '@/types';
+
+export const INDICATORS = [
+  ['er_initiative_load_density','Initiative load density','er','risk_negative',.20],['er_cross_functional_synchronization','Cross-functional synchronization rate','er','stability_positive',.25],['er_decision_cycle_compression','Decision cycle compression level','er','risk_negative',.15],['er_strategy_execution_alignment','Strategy-to-execution alignment ratio','er','stability_positive',.25],['er_initiative_abandonment','Initiative abandonment rate','er','risk_negative',.15],
+  ['pr_resource_elasticity','Resource elasticity ratio','pr','stability_positive',.25],['pr_leadership_escalation','Leadership escalation frequency','pr','risk_negative',.20],['pr_decision_bottleneck','Decision bottleneck concentration','pr','risk_negative',.20],['pr_workload_volatility','Workload volatility index','pr','risk_negative',.20],['pr_priority_fluctuation','Strategic priority fluctuation rate','pr','risk_negative',.15],
+  ['ri_burnout_risk','Burnout risk index','ri','risk_negative',.25],['ri_recovery_cycle','Recovery cycle duration','ri','risk_negative',.20],['ri_executive_turnover_probability','Executive turnover probability','ri','risk_negative',.15],['ri_cognitive_overload','Cognitive overload signals','ri','risk_negative',.20],['ri_fatigue_accumulation','Organizational fatigue accumulation rate','ri','risk_negative',.20],
+  ['a_revenue_growth_velocity','Revenue growth velocity','a','acceleration_intensity',.15],['a_ai_integration_velocity','AI integration velocity','a','acceleration_intensity',.25],['a_initiative_expansion','Initiative expansion rate','a','acceleration_intensity',.20],['a_market_volatility_exposure','Market volatility exposure','a','acceleration_intensity',.15],['a_decision_density_growth','Decision density growth rate','a','acceleration_intensity',.25],
+].map(([id,label,dimension,direction,weight], index) => ({ id,label,dimension,direction,weight,order:index+1 })) as IndicatorDefinition[];
+
+export const INDICATOR_IDS = INDICATORS.map((indicator) => indicator.id) as IndicatorId[];

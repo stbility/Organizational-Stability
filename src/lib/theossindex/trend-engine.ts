@@ -1,0 +1,4 @@
+import { TREND_THRESHOLDS } from '@/data/canonical/thresholds';
+import type { GovernanceAlert, TrendResult } from '@/types';
+export function calculateTrend(previous:number,current:number):TrendResult { const relativeDeclinePercent=previous===0?0:Math.max(0,((previous-current)/previous)*100); return {previous,current,relativeDeclinePercent,alertLevel:relativeDeclinePercent>TREND_THRESHOLDS.redRelativePercent?'red':relativeDeclinePercent>TREND_THRESHOLDS.yellowRelativePercent?'yellow':null}; }
+export function trendAlerts(trend:TrendResult|null):GovernanceAlert[]{ if(!trend?.alertLevel)return[]; return [{type:'trend',level:trend.alertLevel,message:trend.alertLevel==='red'?'Mandatory structural intervention required — freeze expansion and initiate Rhythm Governance Review.':'The OSS Index™ dropped — structural review recommended.'}]; }
