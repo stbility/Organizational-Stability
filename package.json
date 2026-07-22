@@ -1,0 +1,53 @@
+{
+  "name": "organizational-stability",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=20.9.0" },
+  "packageManager": "pnpm@10.13.1",
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "check:phase1": "node scripts/verify-phase-1.mjs && node scripts/check-environment.mjs && node scripts/check-canonical-integrity.mjs",
+    "check:canonical": "node scripts/check-canonical-integrity.mjs",
+    "check:env": "node scripts/check-environment.mjs",
+    "check": "pnpm check:canonical && pnpm typecheck && pnpm lint && pnpm test && pnpm build"
+  },
+  "dependencies": {
+    "@react-email/components": "1.0.8",
+    "@react-pdf/renderer": "4.5.1",
+    "@supabase/ssr": "0.8.0",
+    "@supabase/supabase-js": "2.57.4",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "0.468.0",
+    "next": "16.1.6",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "recharts": "3.2.1",
+    "resend": "6.9.2",
+    "stripe": "18.5.0",
+    "tailwind-merge": "3.3.1",
+    "zod": "4.1.11",
+    "zustand": "5.0.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.55.1",
+    "@tailwindcss/postcss": "4.1.14",
+    "@types/node": "22.18.6",
+    "@types/react": "19.1.16",
+    "@types/react-dom": "19.1.9",
+    "eslint": "9.36.0",
+    "eslint-config-next": "16.1.6",
+    "jsdom": "27.0.0",
+    "prettier": "3.6.2",
+    "tailwindcss": "4.1.14",
+    "typescript": "5.9.2",
+    "vitest": "3.2.4"
+  }
+}

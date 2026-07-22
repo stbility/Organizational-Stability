@@ -1,0 +1,15 @@
+name: Database CI
+on:
+  pull_request:
+    paths: ['supabase/**', '.github/workflows/database.yml']
+permissions: { contents: read }
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with: { version: 2.109.1 }
+      - run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor
+      - run: supabase db reset --local
+      - run: supabase test db

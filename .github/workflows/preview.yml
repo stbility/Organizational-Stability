@@ -1,0 +1,10 @@
+name: Preview Gate
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    environment: preview
+    steps:
+      - uses: actions/checkout@v4
+      - run: test "${DRA_EXTERNAL_SIDE_EFFECTS:-false}" = false

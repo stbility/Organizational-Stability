@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "crons": [{"path":"/api/jobs/process","schedule":"*/10 * * * *"}],
+  "functions": {"src/app/api/theossindex/report/route.ts":{"maxDuration":60}}
+}

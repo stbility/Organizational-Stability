@@ -1,0 +1,10 @@
+name: Production Promotion
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo 'Production promotion requires a previously verified Vercel artifact.'
