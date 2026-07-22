@@ -1,15 +1,39 @@
 name: Database CI
 on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'codex/**'
+    paths:
+      - 'supabase/**'
+      - 'scripts/check-migration-names.mjs'
+      - 'scripts/verify-phase-3-local.mjs'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/database.yml'
   pull_request:
-    paths: ['supabase/**', '.github/workflows/database.yml']
+    paths:
+      - 'supabase/**'
+      - 'scripts/check-migration-names.mjs'
+      - 'scripts/verify-phase-3-local.mjs'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/database.yml'
 permissions: { contents: read }
 jobs:
   database:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10.13.1 }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
       - uses: supabase/setup-cli@v1
         with: { version: 2.109.1 }
-      - run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor
-      - run: supabase db reset --local
-      - run: supabase test db
+      - run: pnpm check:phase3:static
+      - run: pnpm check:phase3:local

@@ -17,6 +17,9 @@
     "test:e2e": "playwright test",
     "check:phase1": "node scripts/verify-phase-1.mjs && node scripts/check-environment.mjs && node scripts/check-canonical-integrity.mjs",
     "check:phase2": "pnpm check:phase1 && tsc --noEmit -p tsconfig.stage2.json && eslint src/config/brand.ts src/config/versions.ts src/data/canonical src/types src/lib/measurement src/lib/theossindex src/lib/runtime src/lib/canvas src/lib/strategy src/lib/narrative --max-warnings=0 && vitest run src/lib/measurement/measurement.test.ts src/lib/theossindex/engine.test.ts src/lib/runtime/runtime.test.ts",
+    "check:phase3:static": "pnpm check:phase2 && node scripts/check-migration-names.mjs",
+    "check:phase3:local": "node scripts/verify-phase-3-local.mjs",
+    "check:phase3": "pnpm check:phase3:static && pnpm check:phase3:local",
     "check:canonical": "node scripts/check-canonical-integrity.mjs",
     "check:env": "node scripts/check-environment.mjs",
     "check": "pnpm check:canonical && pnpm typecheck && pnpm lint && pnpm test && pnpm build"
@@ -25,7 +28,7 @@
     "@react-email/components": "1.0.8",
     "@react-pdf/renderer": "4.5.1",
     "@supabase/ssr": "0.8.0",
-    "@supabase/supabase-js": "2.57.4",
+    "@supabase/supabase-js": "2.110.8",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "lucide-react": "0.468.0",
@@ -49,6 +52,7 @@
     "eslint-config-next": "16.1.6",
     "jsdom": "27.0.0",
     "prettier": "3.6.2",
+    "supabase": "2.109.1",
     "tailwindcss": "4.1.14",
     "typescript": "5.9.2",
     "vitest": "3.2.4"

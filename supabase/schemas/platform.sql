@@ -1,0 +1,1 @@
+-- Logical schema reference: platform entities are materialized by ordered migrations.

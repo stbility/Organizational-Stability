@@ -1,0 +1,1 @@
+-- Logical schema reference: private authorization helpers are materialized by ordered migrations and are not Data API exposed.

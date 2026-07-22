@@ -34,7 +34,10 @@ if (path.basename(root) !== expectedRootName) throw new Error(`Unexpected reposi
 const gitRoot = await realpath(execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim());
 if (gitRoot !== root) throw new Error('Git root does not match the project directory.');
 const remote = execFileSync('git', ['remote', 'get-url', 'origin'], { encoding: 'utf8' }).trim();
-if (remote !== expectedRemote) throw new Error(`Unauthorized Git remote: ${remote}`);
+const normalizeGitHubRemote = (value) => value.replace(/\.git$/, '');
+if (normalizeGitHubRemote(remote) !== normalizeGitHubRemote(expectedRemote)) {
+  throw new Error(`Unauthorized Git remote: ${remote}`);
+}
 
 for (const file of requiredFiles) {
   if (!(await lstat(path.join(root, file))).isFile()) throw new Error(`Required Stage 1 file is missing: ${file}`);

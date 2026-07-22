@@ -1,0 +1,1 @@
+-- Production seed data is versioned in migrations. No synthetic users or customer data are seeded.

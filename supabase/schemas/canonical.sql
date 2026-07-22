@@ -1,0 +1,1 @@
+-- Logical schema reference: canonical indicators and product contracts are materialized by ordered migrations.
