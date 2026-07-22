@@ -318,33 +318,83 @@ DASHBOARD RENDER ORDER
 
 The runtime shall render:
 
-1. 
+Layer 1
 
-The OSS Index™
+The Stability Triad Model™
+
+Required presentation:
+
+Core Formula + Conceptual Engine
+
+Stability™ = f ( ER × PR × RI ) / A
+
+Four-Quadrant Visualization
 
 ↓
 
-2. 
+Layer 2
+
+Dual-Rhythm Architecture™ Canvas™
+
+Required presentation:
+
+20 Rhythm Modules
+
+ER / PR / RI / A Complete Mapping
+
+↓
+
+Layer 3
+
+Organizational Sync-Stability Index™ (The OSS Index™)
+
+Required presentation:
+
+The OSS Index™ = (ER × PR × RI)^(1/3) / (1 + A/100)
+
+Individual Rhythm Index
+
+Team Rhythm Index
+
+Organizational Rhythm Index
 
 Radar Chart
 
-↓
-
-3. 
-
 Trend Curve
 
-↓
-
-4. 
-
-Strategy Curve
+Recovery Integrity Trend Line
 
 ↓
 
-5. 
+Layer 4
 
-Narrative Thread
+Rhythm Strategy Curve™
+
+Required presentation:
+
+Traditional Organization Curve (Red)
+
+Dual-Rhythm Curve (Green)
+
+Output Intensity vs Rhythm Stability
+
+↓
+
+Layer 5
+
+Narrative Thread™
+
+Required presentation:
+
+System Imbalance
+
+↓
+
+Repair
+
+↓
+
+Stabilization Process
 
 No component may render before calculation completes.
 

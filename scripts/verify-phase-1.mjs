@@ -65,4 +65,28 @@ async function rejectSymlinks(directory) {
 }
 await rejectSymlinks(root);
 
-console.log('Stage 1 repository, remote, environment, required-file and symlink gates passed.');
+const fiveLayers = [
+  'The Stability Triad Model™',
+  'Dual-Rhythm Architecture™ Canvas™',
+  'Organizational Sync-Stability Index™ (The OSS Index™)',
+  'Rhythm Strategy Curve™',
+  'Narrative Thread™',
+];
+function assertOrdered(body, label) {
+  let position = -1;
+  for (const layer of fiveLayers) {
+    const next = body.indexOf(layer, position + 1);
+    if (next < 0) throw new Error(`${label} is missing canonical layer: ${layer}`);
+    if (next <= position) throw new Error(`${label} violates the canonical five-layer order.`);
+    position = next;
+  }
+}
+const canonicalSkill = await readFile(path.join(root, 'skills/dra-canonical/SKILL.md'), 'utf8');
+const runtimeSkill = await readFile(path.join(root, 'skills/dra-runtime/SKILL.md'), 'utf8');
+const uiSkill = await readFile(path.join(root, 'skills/dra-ui/SKILL.md'), 'utf8');
+assertOrdered(canonicalSkill.slice(canonicalSkill.indexOf('CANONICAL FIVE-LAYER CLOSED LOOP')), 'Canonical skill');
+const dashboardOrder = runtimeSkill.slice(runtimeSkill.indexOf('DASHBOARD RENDER ORDER'), runtimeSkill.indexOf('REPORT GENERATION FLOW'));
+assertOrdered(dashboardOrder, 'Runtime dashboard order');
+assertOrdered(uiSkill.slice(uiSkill.indexOf('FIVE-LAYER VISUALIZATION RULE')), 'UI skill');
+
+console.log('Stage 1 repository, remote, environment, required-file, symlink and five-layer-order gates passed.');
